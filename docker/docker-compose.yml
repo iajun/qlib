@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  qlib:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: my_qlib_container
+    restart: unless-stopped
+    ports:
+      - "9310:8888"         # 映射 Jupyter 端口
+    volumes:
+      - "./user_data:/app"  # 映射你的代码/数据
